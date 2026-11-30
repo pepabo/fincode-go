@@ -296,6 +296,12 @@ paths:
                   - $ref: '#/components/schemas/paymentCardResponse'
                   - $ref: '#/components/schemas/paymentDirectdebitResponse'
                   - $ref: '#/components/schemas/paymentPaypayResponse'
+                discriminator:
+                  propertyName: pay_type
+                  mapping:
+                    Card: '#/components/schemas/paymentCardResponse'
+                    Directdebit: '#/components/schemas/paymentDirectdebitResponse'
+                    Paypay: '#/components/schemas/paymentPaypayResponse'
         '400':
           description: Bad Request
           content:
@@ -332,6 +338,11 @@ paths:
                 oneOf:
                   - $ref: '#/components/schemas/paymentCardResponse'
                   - $ref: '#/components/schemas/paymentPaypayResponse'
+                discriminator:
+                  propertyName: pay_type
+                  mapping:
+                    Card: '#/components/schemas/paymentCardResponse'
+                    Paypay: '#/components/schemas/paymentPaypayResponse'
         '400':
           description: Bad Request
           content:
@@ -364,6 +375,11 @@ paths:
                 oneOf:
                   - $ref: '#/components/schemas/paymentDoCardResponse'
                   - $ref: '#/components/schemas/paymentDoPaypayResponse'
+                discriminator:
+                  propertyName: pay_type
+                  mapping:
+                    Card: '#/components/schemas/paymentDoCardResponse'
+                    Paypay: '#/components/schemas/paymentDoPaypayResponse'
         '400':
           description: Bad Request
           content:
@@ -395,6 +411,11 @@ paths:
                 oneOf:
                   - $ref: '#/components/schemas/paymentCancelCardResponse'
                   - $ref: '#/components/schemas/paymentCancelPaypayResponse'
+                discriminator:
+                  propertyName: pay_type
+                  mapping:
+                    Card: '#/components/schemas/paymentCancelCardResponse'
+                    Paypay: '#/components/schemas/paymentCancelPaypayResponse'
         '400':
           description: Bad Request
           content:
@@ -455,6 +476,11 @@ paths:
                 oneOf:
                   - $ref: '#/components/schemas/paymentCaptureCardResponse'
                   - $ref: '#/components/schemas/paymentPaypayResponse'
+                discriminator:
+                  propertyName: pay_type
+                  mapping:
+                    Card: '#/components/schemas/paymentCaptureCardResponse'
+                    Paypay: '#/components/schemas/paymentPaypayResponse'
         '400':
           description: Bad Request
           content:
@@ -719,6 +745,11 @@ paths:
                 oneOf:
                   - $ref: '#/components/schemas/paymentMethodCardResponse'
                   - $ref: '#/components/schemas/paymentMethodDirectDebitResponse'
+                discriminator:
+                  propertyName: pay_type
+                  mapping:
+                    Card: '#/components/schemas/paymentMethodCardResponse'
+                    Directdebit: '#/components/schemas/paymentMethodDirectDebitResponse'
         '400':
           description: Bad Request
           content:

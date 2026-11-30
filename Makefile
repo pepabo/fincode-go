@@ -4,7 +4,7 @@ ci: depsdev test
 
 depsdev:
 	go install github.com/Songmu/gocredits/cmd/gocredits@latest
-	go install github.com/ogen-go/ogen/cmd/ogen@latest
+	go install github.com/ogen-go/ogen/cmd/ogen@v1.14.0
 
 build:
 	go generate ./...
