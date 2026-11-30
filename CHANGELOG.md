@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.1.14](https://github.com/pepabo/fincode-go/compare/v0.1.13...v0.1.14) - 2026-11-30
+
+### Other Changes
+- 決済の応答を pay_type で振り分ける by @homirun in https://github.com/pepabo/fincode-go/pull/38
+
 ## [v0.1.12](https://github.com/pepabo/fincode-go/compare/v0.1.11...v0.1.12) - 2025-07-29
 ### Other Changes
 - add CANCEL job_code  to paymentCancelPaypayResponse by @nacal in https://github.com/pepabo/fincode-go/pull/34
