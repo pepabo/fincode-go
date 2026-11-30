@@ -384,8 +384,8 @@ type CustomersCustomerIDPaymentMethodsPostOKType string
 
 // Possible values for CustomersCustomerIDPaymentMethodsPostOKType.
 const (
-	PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK        CustomersCustomerIDPaymentMethodsPostOKType = "PaymentMethodCardResponse"
-	PaymentMethodDirectDebitResponseCustomersCustomerIDPaymentMethodsPostOK CustomersCustomerIDPaymentMethodsPostOKType = "PaymentMethodDirectDebitResponse"
+	PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK        CustomersCustomerIDPaymentMethodsPostOKType = "Card"
+	PaymentMethodDirectDebitResponseCustomersCustomerIDPaymentMethodsPostOK CustomersCustomerIDPaymentMethodsPostOKType = "Directdebit"
 )
 
 // IsPaymentMethodCardResponse reports whether CustomersCustomerIDPaymentMethodsPostOK is PaymentMethodCardResponse.
@@ -20325,8 +20325,8 @@ type PaymentsIDCancelPutOKType string
 
 // Possible values for PaymentsIDCancelPutOKType.
 const (
-	PaymentCancelCardResponsePaymentsIDCancelPutOK   PaymentsIDCancelPutOKType = "PaymentCancelCardResponse"
-	PaymentCancelPaypayResponsePaymentsIDCancelPutOK PaymentsIDCancelPutOKType = "PaymentCancelPaypayResponse"
+	PaymentCancelCardResponsePaymentsIDCancelPutOK   PaymentsIDCancelPutOKType = "Card"
+	PaymentCancelPaypayResponsePaymentsIDCancelPutOK PaymentsIDCancelPutOKType = "Paypay"
 )
 
 // IsPaymentCancelCardResponse reports whether PaymentsIDCancelPutOK is PaymentCancelCardResponse.
@@ -20463,8 +20463,8 @@ type PaymentsIDCapturePutOKType string
 
 // Possible values for PaymentsIDCapturePutOKType.
 const (
-	PaymentCaptureCardResponsePaymentsIDCapturePutOK PaymentsIDCapturePutOKType = "PaymentCaptureCardResponse"
-	PaymentPaypayResponsePaymentsIDCapturePutOK      PaymentsIDCapturePutOKType = "PaymentPaypayResponse"
+	PaymentCaptureCardResponsePaymentsIDCapturePutOK PaymentsIDCapturePutOKType = "Card"
+	PaymentPaypayResponsePaymentsIDCapturePutOK      PaymentsIDCapturePutOKType = "Paypay"
 )
 
 // IsPaymentCaptureCardResponse reports whether PaymentsIDCapturePutOK is PaymentCaptureCardResponse.
@@ -20683,8 +20683,8 @@ type PaymentsIDGetOKType string
 
 // Possible values for PaymentsIDGetOKType.
 const (
-	PaymentCardResponsePaymentsIDGetOK   PaymentsIDGetOKType = "PaymentCardResponse"
-	PaymentPaypayResponsePaymentsIDGetOK PaymentsIDGetOKType = "PaymentPaypayResponse"
+	PaymentCardResponsePaymentsIDGetOK   PaymentsIDGetOKType = "Card"
+	PaymentPaypayResponsePaymentsIDGetOK PaymentsIDGetOKType = "Paypay"
 )
 
 // IsPaymentCardResponse reports whether PaymentsIDGetOK is PaymentCardResponse.
@@ -20753,8 +20753,8 @@ type PaymentsIDPutOKType string
 
 // Possible values for PaymentsIDPutOKType.
 const (
-	PaymentDoCardResponsePaymentsIDPutOK   PaymentsIDPutOKType = "PaymentDoCardResponse"
-	PaymentDoPaypayResponsePaymentsIDPutOK PaymentsIDPutOKType = "PaymentDoPaypayResponse"
+	PaymentDoCardResponsePaymentsIDPutOK   PaymentsIDPutOKType = "Card"
+	PaymentDoPaypayResponsePaymentsIDPutOK PaymentsIDPutOKType = "Paypay"
 )
 
 // IsPaymentDoCardResponse reports whether PaymentsIDPutOK is PaymentDoCardResponse.
@@ -20918,9 +20918,9 @@ type PaymentsPostOKType string
 
 // Possible values for PaymentsPostOKType.
 const (
-	PaymentCardResponsePaymentsPostOK        PaymentsPostOKType = "PaymentCardResponse"
-	PaymentDirectdebitResponsePaymentsPostOK PaymentsPostOKType = "PaymentDirectdebitResponse"
-	PaymentPaypayResponsePaymentsPostOK      PaymentsPostOKType = "PaymentPaypayResponse"
+	PaymentCardResponsePaymentsPostOK        PaymentsPostOKType = "Card"
+	PaymentDirectdebitResponsePaymentsPostOK PaymentsPostOKType = "Directdebit"
+	PaymentPaypayResponsePaymentsPostOK      PaymentsPostOKType = "Paypay"
 )
 
 // IsPaymentCardResponse reports whether PaymentsPostOK is PaymentCardResponse.

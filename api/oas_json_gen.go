@@ -791,20 +791,195 @@ func (s *CustomersCustomerIDPaymentMethodsPaymentMethodIDGetOK) UnmarshalJSON(da
 
 // Encode encodes CustomersCustomerIDPaymentMethodsPostOK as json.
 func (s CustomersCustomerIDPaymentMethodsPostOK) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK:
-		s.PaymentMethodCardResponse.Encode(e)
-	case PaymentMethodDirectDebitResponseCustomersCustomerIDPaymentMethodsPostOK:
-		s.PaymentMethodDirectDebitResponse.Encode(e)
-	}
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
 }
 
 func (s CustomersCustomerIDPaymentMethodsPostOK) encodeFields(e *jx.Encoder) {
 	switch s.Type {
 	case PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK:
-		s.PaymentMethodCardResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Card")
+		{
+			s := s.PaymentMethodCardResponse
+			{
+				e.FieldStart("id")
+				e.Str(s.ID)
+			}
+			{
+				e.FieldStart("customer_id")
+				e.Str(s.CustomerID)
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURL.Set {
+					e.FieldStart("redirect_url")
+					s.RedirectURL.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.ReturnURL.Set {
+					e.FieldStart("return_url")
+					s.ReturnURL.Encode(e)
+				}
+			}
+			{
+				if s.ReturnURLOnFailure.Set {
+					e.FieldStart("return_url_on_failure")
+					s.ReturnURLOnFailure.Encode(e)
+				}
+			}
+			{
+				if s.DefaultFlag.Set {
+					e.FieldStart("default_flag")
+					s.DefaultFlag.Encode(e)
+				}
+			}
+			{
+				if s.DeleteFlag.Set {
+					e.FieldStart("delete_flag")
+					s.DeleteFlag.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.Card.Set {
+					e.FieldStart("card")
+					s.Card.Encode(e)
+				}
+			}
+		}
 	case PaymentMethodDirectDebitResponseCustomersCustomerIDPaymentMethodsPostOK:
-		s.PaymentMethodDirectDebitResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Directdebit")
+		{
+			s := s.PaymentMethodDirectDebitResponse
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURL.Set {
+					e.FieldStart("redirect_url")
+					s.RedirectURL.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURLAccessedFlag.Set {
+					e.FieldStart("redirect_url_accessed_flag")
+					s.RedirectURLAccessedFlag.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.ReturnURL.Set {
+					e.FieldStart("return_url")
+					s.ReturnURL.Encode(e)
+				}
+			}
+			{
+				if s.DefaultFlag.Set {
+					e.FieldStart("default_flag")
+					s.DefaultFlag.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.Directdebit.Set {
+					e.FieldStart("directdebit")
+					s.Directdebit.Encode(e)
+				}
+			}
+		}
 	}
 }
 
@@ -813,7 +988,7 @@ func (s *CustomersCustomerIDPaymentMethodsPostOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CustomersCustomerIDPaymentMethodsPostOK to nil")
 	}
-	// Sum type fields.
+	// Sum type discriminator.
 	if typ := d.Next(); typ != jx.Object {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
@@ -821,47 +996,26 @@ func (s *CustomersCustomerIDPaymentMethodsPostOK) Decode(d *jx.Decoder) error {
 	var found bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
 			switch string(key) {
-			case "return_url_on_failure":
-				match := PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+			case "pay_type":
+				typ, err := d.Str()
+				if err != nil {
+					return err
 				}
-				found = true
-				s.Type = match
-			case "delete_flag":
-				match := PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				switch typ {
+				case "Card":
+					s.Type = PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK
+					found = true
+				case "Directdebit":
+					s.Type = PaymentMethodDirectDebitResponseCustomersCustomerIDPaymentMethodsPostOK
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
 				}
-				found = true
-				s.Type = match
-			case "card":
-				match := PaymentMethodCardResponseCustomersCustomerIDPaymentMethodsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_url_accessed_flag":
-				match := PaymentMethodDirectDebitResponseCustomersCustomerIDPaymentMethodsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "directdebit":
-				match := PaymentMethodDirectDebitResponseCustomersCustomerIDPaymentMethodsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				return nil
 			}
 			return d.Skip()
 		})
@@ -25543,20 +25697,463 @@ func (s *PaymentsIDAuthPutReq) UnmarshalJSON(data []byte) error {
 
 // Encode encodes PaymentsIDCancelPutOK as json.
 func (s PaymentsIDCancelPutOK) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case PaymentCancelCardResponsePaymentsIDCancelPutOK:
-		s.PaymentCancelCardResponse.Encode(e)
-	case PaymentCancelPaypayResponsePaymentsIDCancelPutOK:
-		s.PaymentCancelPaypayResponse.Encode(e)
-	}
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
 }
 
 func (s PaymentsIDCancelPutOK) encodeFields(e *jx.Encoder) {
 	switch s.Type {
 	case PaymentCancelCardResponsePaymentsIDCancelPutOK:
-		s.PaymentCancelCardResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Card")
+		{
+			s := s.PaymentCancelCardResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.ItemCode.Set {
+					e.FieldStart("item_code")
+					s.ItemCode.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CardNo.Set {
+					e.FieldStart("card_no")
+					s.CardNo.Encode(e)
+				}
+			}
+			{
+				if s.CardID.Set {
+					e.FieldStart("card_id")
+					s.CardID.Encode(e)
+				}
+			}
+			{
+				if s.Expire.Set {
+					e.FieldStart("expire")
+					s.Expire.Encode(e)
+				}
+			}
+			{
+				if s.HolderName.Set {
+					e.FieldStart("holder_name")
+					s.HolderName.Encode(e)
+				}
+			}
+			{
+				if s.CardNoHash.Set {
+					e.FieldStart("card_no_hash")
+					s.CardNoHash.Encode(e)
+				}
+			}
+			{
+				if s.Method.Set {
+					e.FieldStart("method")
+					s.Method.Encode(e)
+				}
+			}
+			{
+				if s.PayTimes.Set {
+					e.FieldStart("pay_times")
+					s.PayTimes.Encode(e)
+				}
+			}
+			{
+				if s.Forward.Set {
+					e.FieldStart("forward")
+					s.Forward.Encode(e)
+				}
+			}
+			{
+				if s.Issuer.Set {
+					e.FieldStart("issuer")
+					s.Issuer.Encode(e)
+				}
+			}
+			{
+				if s.TransactionID.Set {
+					e.FieldStart("transaction_id")
+					s.TransactionID.Encode(e)
+				}
+			}
+			{
+				if s.Approve.Set {
+					e.FieldStart("approve")
+					s.Approve.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.TdsType.Set {
+					e.FieldStart("tds_type")
+					s.TdsType.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Type.Set {
+					e.FieldStart("tds2_type")
+					s.Tds2Type.Encode(e)
+				}
+			}
+			{
+				if s.Tds2RetURL.Set {
+					e.FieldStart("tds2_ret_url")
+					s.Tds2RetURL.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Status.Set {
+					e.FieldStart("tds2_status")
+					s.Tds2Status.Encode(e)
+				}
+			}
+			{
+				if s.MerchantName.Set {
+					e.FieldStart("merchant_name")
+					s.MerchantName.Encode(e)
+				}
+			}
+			{
+				if s.SendURL.Set {
+					e.FieldStart("send_url")
+					s.SendURL.Encode(e)
+				}
+			}
+			{
+				if s.SubscriptionID.Set {
+					e.FieldStart("subscription_id")
+					s.SubscriptionID.Encode(e)
+				}
+			}
+			{
+				if s.Brand.Set {
+					e.FieldStart("brand")
+					s.Brand.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+		}
 	case PaymentCancelPaypayResponsePaymentsIDCancelPutOK:
-		s.PaymentCancelPaypayResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Paypay")
+		{
+			s := s.PaymentCancelPaypayResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.CodeURL.Set {
+					e.FieldStart("code_url")
+					s.CodeURL.Encode(e)
+				}
+			}
+			{
+				if s.CodeExpiryDate.Set {
+					e.FieldStart("code_expiry_date")
+					s.CodeExpiryDate.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURL.Set {
+					e.FieldStart("redirect_url")
+					s.RedirectURL.Encode(e)
+				}
+			}
+			{
+				if s.RedirectType.Set {
+					e.FieldStart("redirect_type")
+					s.RedirectType.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.OrderDescription.Set {
+					e.FieldStart("order_description")
+					s.OrderDescription.Encode(e)
+				}
+			}
+			{
+				if s.CaptureDescription.Set {
+					e.FieldStart("capture_description")
+					s.CaptureDescription.Encode(e)
+				}
+			}
+			{
+				if s.UpdateDescription.Set {
+					e.FieldStart("update_description")
+					s.UpdateDescription.Encode(e)
+				}
+			}
+			{
+				if s.CancelDescription.Set {
+					e.FieldStart("cancel_description")
+					s.CancelDescription.Encode(e)
+				}
+			}
+			{
+				if s.StoreID.Set {
+					e.FieldStart("store_id")
+					s.StoreID.Encode(e)
+				}
+			}
+			{
+				if s.CodeID.Set {
+					e.FieldStart("code_id")
+					s.CodeID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentID.Set {
+					e.FieldStart("payment_id")
+					s.PaymentID.Encode(e)
+				}
+			}
+			{
+				if s.PaypayResultCode.Set {
+					e.FieldStart("paypay_result_code")
+					s.PaypayResultCode.Encode(e)
+				}
+			}
+			{
+				if s.MerchantPaymentID.Set {
+					e.FieldStart("merchant_payment_id")
+					s.MerchantPaymentID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantCaptureID.Set {
+					e.FieldStart("merchant_capture_id")
+					s.MerchantCaptureID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantUpdateID.Set {
+					e.FieldStart("merchant_update_id")
+					s.MerchantUpdateID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRefundID.Set {
+					e.FieldStart("merchant_refund_id")
+					s.MerchantRefundID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentDate.Set {
+					e.FieldStart("payment_date")
+					s.PaymentDate.Encode(e)
+				}
+			}
+		}
 	}
 }
 
@@ -25565,7 +26162,7 @@ func (s *PaymentsIDCancelPutOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode PaymentsIDCancelPutOK to nil")
 	}
-	// Sum type fields.
+	// Sum type discriminator.
 	if typ := d.Next(); typ != jx.Object {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
@@ -25573,303 +26170,26 @@ func (s *PaymentsIDCancelPutOK) Decode(d *jx.Decoder) error {
 	var found bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
 			switch string(key) {
-			case "item_code":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+			case "pay_type":
+				typ, err := d.Str()
+				if err != nil {
+					return err
 				}
-				found = true
-				s.Type = match
-			case "card_no":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				switch typ {
+				case "Card":
+					s.Type = PaymentCancelCardResponsePaymentsIDCancelPutOK
+					found = true
+				case "Paypay":
+					s.Type = PaymentCancelPaypayResponsePaymentsIDCancelPutOK
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
 				}
-				found = true
-				s.Type = match
-			case "card_id":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "expire":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "holder_name":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "card_no_hash":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "method":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "pay_times":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "forward":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "issuer":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "transaction_id":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "approve":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds_type":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_type":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_ret_url":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_status":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_name":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "send_url":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "subscription_id":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "brand":
-				match := PaymentCancelCardResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_url":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_expiry_date":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_url":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_type":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "order_description":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "capture_description":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "update_description":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "cancel_description":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "store_id":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_id":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_id":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "paypay_result_code":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_payment_id":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_capture_id":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_update_id":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_refund_id":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_date":
-				match := PaymentCancelPaypayResponsePaymentsIDCancelPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				return nil
 			}
 			return d.Skip()
 		})
@@ -25987,20 +26307,469 @@ func (s *PaymentsIDCancelPutReq) UnmarshalJSON(data []byte) error {
 
 // Encode encodes PaymentsIDCapturePutOK as json.
 func (s PaymentsIDCapturePutOK) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case PaymentCaptureCardResponsePaymentsIDCapturePutOK:
-		s.PaymentCaptureCardResponse.Encode(e)
-	case PaymentPaypayResponsePaymentsIDCapturePutOK:
-		s.PaymentPaypayResponse.Encode(e)
-	}
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
 }
 
 func (s PaymentsIDCapturePutOK) encodeFields(e *jx.Encoder) {
 	switch s.Type {
 	case PaymentCaptureCardResponsePaymentsIDCapturePutOK:
-		s.PaymentCaptureCardResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Card")
+		{
+			s := s.PaymentCaptureCardResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.ItemCode.Set {
+					e.FieldStart("item_code")
+					s.ItemCode.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CardNo.Set {
+					e.FieldStart("card_no")
+					s.CardNo.Encode(e)
+				}
+			}
+			{
+				if s.CardID.Set {
+					e.FieldStart("card_id")
+					s.CardID.Encode(e)
+				}
+			}
+			{
+				if s.Expire.Set {
+					e.FieldStart("expire")
+					s.Expire.Encode(e)
+				}
+			}
+			{
+				if s.HolderName.Set {
+					e.FieldStart("holder_name")
+					s.HolderName.Encode(e)
+				}
+			}
+			{
+				if s.CardNoHash.Set {
+					e.FieldStart("card_no_hash")
+					s.CardNoHash.Encode(e)
+				}
+			}
+			{
+				if s.Method.Set {
+					e.FieldStart("method")
+					s.Method.Encode(e)
+				}
+			}
+			{
+				if s.PayTimes.Set {
+					e.FieldStart("pay_times")
+					s.PayTimes.Encode(e)
+				}
+			}
+			{
+				if s.Forward.Set {
+					e.FieldStart("forward")
+					s.Forward.Encode(e)
+				}
+			}
+			{
+				if s.Issuer.Set {
+					e.FieldStart("issuer")
+					s.Issuer.Encode(e)
+				}
+			}
+			{
+				if s.TransactionID.Set {
+					e.FieldStart("transaction_id")
+					s.TransactionID.Encode(e)
+				}
+			}
+			{
+				if s.Approve.Set {
+					e.FieldStart("approve")
+					s.Approve.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.TdsType.Set {
+					e.FieldStart("tds_type")
+					s.TdsType.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Type.Set {
+					e.FieldStart("tds2_type")
+					s.Tds2Type.Encode(e)
+				}
+			}
+			{
+				if s.Tds2RetURL.Set {
+					e.FieldStart("tds2_ret_url")
+					s.Tds2RetURL.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Status.Set {
+					e.FieldStart("tds2_status")
+					s.Tds2Status.Encode(e)
+				}
+			}
+			{
+				if s.MerchantName.Set {
+					e.FieldStart("merchant_name")
+					s.MerchantName.Encode(e)
+				}
+			}
+			{
+				if s.SendURL.Set {
+					e.FieldStart("send_url")
+					s.SendURL.Encode(e)
+				}
+			}
+			{
+				if s.SubscriptionID.Set {
+					e.FieldStart("subscription_id")
+					s.SubscriptionID.Encode(e)
+				}
+			}
+			{
+				if s.Brand.Set {
+					e.FieldStart("brand")
+					s.Brand.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+		}
 	case PaymentPaypayResponsePaymentsIDCapturePutOK:
-		s.PaymentPaypayResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Paypay")
+		{
+			s := s.PaymentPaypayResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.CodeURL.Set {
+					e.FieldStart("code_url")
+					s.CodeURL.Encode(e)
+				}
+			}
+			{
+				if s.CodeExpiryDate.Set {
+					e.FieldStart("code_expiry_date")
+					s.CodeExpiryDate.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURL.Set {
+					e.FieldStart("redirect_url")
+					s.RedirectURL.Encode(e)
+				}
+			}
+			{
+				if s.RedirectType.Set {
+					e.FieldStart("redirect_type")
+					s.RedirectType.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.OrderDescription.Set {
+					e.FieldStart("order_description")
+					s.OrderDescription.Encode(e)
+				}
+			}
+			{
+				if s.CaptureDescription.Set {
+					e.FieldStart("capture_description")
+					s.CaptureDescription.Encode(e)
+				}
+			}
+			{
+				if s.UpdateDescription.Set {
+					e.FieldStart("update_description")
+					s.UpdateDescription.Encode(e)
+				}
+			}
+			{
+				if s.CancelDescription.Set {
+					e.FieldStart("cancel_description")
+					s.CancelDescription.Encode(e)
+				}
+			}
+			{
+				if s.StoreID.Set {
+					e.FieldStart("store_id")
+					s.StoreID.Encode(e)
+				}
+			}
+			{
+				if s.CodeID.Set {
+					e.FieldStart("code_id")
+					s.CodeID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentID.Set {
+					e.FieldStart("payment_id")
+					s.PaymentID.Encode(e)
+				}
+			}
+			{
+				if s.PaypayResultCode.Set {
+					e.FieldStart("paypay_result_code")
+					s.PaypayResultCode.Encode(e)
+				}
+			}
+			{
+				if s.MerchantPaymentID.Set {
+					e.FieldStart("merchant_payment_id")
+					s.MerchantPaymentID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantCaptureID.Set {
+					e.FieldStart("merchant_capture_id")
+					s.MerchantCaptureID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantUpdateID.Set {
+					e.FieldStart("merchant_update_id")
+					s.MerchantUpdateID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRevertID.Set {
+					e.FieldStart("merchant_revert_id")
+					s.MerchantRevertID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRefundID.Set {
+					e.FieldStart("merchant_refund_id")
+					s.MerchantRefundID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentDate.Set {
+					e.FieldStart("payment_date")
+					s.PaymentDate.Encode(e)
+				}
+			}
+		}
 	}
 }
 
@@ -26009,7 +26778,7 @@ func (s *PaymentsIDCapturePutOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode PaymentsIDCapturePutOK to nil")
 	}
-	// Sum type fields.
+	// Sum type discriminator.
 	if typ := d.Next(); typ != jx.Object {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
@@ -26017,311 +26786,26 @@ func (s *PaymentsIDCapturePutOK) Decode(d *jx.Decoder) error {
 	var found bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
 			switch string(key) {
-			case "item_code":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+			case "pay_type":
+				typ, err := d.Str()
+				if err != nil {
+					return err
 				}
-				found = true
-				s.Type = match
-			case "card_no":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				switch typ {
+				case "Card":
+					s.Type = PaymentCaptureCardResponsePaymentsIDCapturePutOK
+					found = true
+				case "Paypay":
+					s.Type = PaymentPaypayResponsePaymentsIDCapturePutOK
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
 				}
-				found = true
-				s.Type = match
-			case "card_id":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "expire":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "holder_name":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "card_no_hash":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "method":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "pay_times":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "forward":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "issuer":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "transaction_id":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "approve":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds_type":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_type":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_ret_url":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_status":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_name":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "send_url":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "subscription_id":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "brand":
-				match := PaymentCaptureCardResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_url":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_expiry_date":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_url":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_type":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "order_description":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "capture_description":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "update_description":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "cancel_description":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "store_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "paypay_result_code":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_payment_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_capture_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_update_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_revert_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_refund_id":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_date":
-				match := PaymentPaypayResponsePaymentsIDCapturePutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				return nil
 			}
 			return d.Skip()
 		})
@@ -26533,20 +27017,469 @@ func (s *PaymentsIDChangePutReq) UnmarshalJSON(data []byte) error {
 
 // Encode encodes PaymentsIDGetOK as json.
 func (s PaymentsIDGetOK) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case PaymentCardResponsePaymentsIDGetOK:
-		s.PaymentCardResponse.Encode(e)
-	case PaymentPaypayResponsePaymentsIDGetOK:
-		s.PaymentPaypayResponse.Encode(e)
-	}
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
 }
 
 func (s PaymentsIDGetOK) encodeFields(e *jx.Encoder) {
 	switch s.Type {
 	case PaymentCardResponsePaymentsIDGetOK:
-		s.PaymentCardResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Card")
+		{
+			s := s.PaymentCardResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.ItemCode.Set {
+					e.FieldStart("item_code")
+					s.ItemCode.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CardNo.Set {
+					e.FieldStart("card_no")
+					s.CardNo.Encode(e)
+				}
+			}
+			{
+				if s.CardID.Set {
+					e.FieldStart("card_id")
+					s.CardID.Encode(e)
+				}
+			}
+			{
+				if s.Expire.Set {
+					e.FieldStart("expire")
+					s.Expire.Encode(e)
+				}
+			}
+			{
+				if s.HolderName.Set {
+					e.FieldStart("holder_name")
+					s.HolderName.Encode(e)
+				}
+			}
+			{
+				if s.CardNoHash.Set {
+					e.FieldStart("card_no_hash")
+					s.CardNoHash.Encode(e)
+				}
+			}
+			{
+				if s.Method.Set {
+					e.FieldStart("method")
+					s.Method.Encode(e)
+				}
+			}
+			{
+				if s.PayTimes.Set {
+					e.FieldStart("pay_times")
+					s.PayTimes.Encode(e)
+				}
+			}
+			{
+				if s.Forward.Set {
+					e.FieldStart("forward")
+					s.Forward.Encode(e)
+				}
+			}
+			{
+				if s.Issuer.Set {
+					e.FieldStart("issuer")
+					s.Issuer.Encode(e)
+				}
+			}
+			{
+				if s.TransactionID.Set {
+					e.FieldStart("transaction_id")
+					s.TransactionID.Encode(e)
+				}
+			}
+			{
+				if s.Approve.Set {
+					e.FieldStart("approve")
+					s.Approve.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.TdsType.Set {
+					e.FieldStart("tds_type")
+					s.TdsType.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Type.Set {
+					e.FieldStart("tds2_type")
+					s.Tds2Type.Encode(e)
+				}
+			}
+			{
+				if s.Tds2RetURL.Set {
+					e.FieldStart("tds2_ret_url")
+					s.Tds2RetURL.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Status.Set {
+					e.FieldStart("tds2_status")
+					s.Tds2Status.Encode(e)
+				}
+			}
+			{
+				if s.MerchantName.Set {
+					e.FieldStart("merchant_name")
+					s.MerchantName.Encode(e)
+				}
+			}
+			{
+				if s.SendURL.Set {
+					e.FieldStart("send_url")
+					s.SendURL.Encode(e)
+				}
+			}
+			{
+				if s.SubscriptionID.Set {
+					e.FieldStart("subscription_id")
+					s.SubscriptionID.Encode(e)
+				}
+			}
+			{
+				if s.Brand.Set {
+					e.FieldStart("brand")
+					s.Brand.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+		}
 	case PaymentPaypayResponsePaymentsIDGetOK:
-		s.PaymentPaypayResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Paypay")
+		{
+			s := s.PaymentPaypayResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.CodeURL.Set {
+					e.FieldStart("code_url")
+					s.CodeURL.Encode(e)
+				}
+			}
+			{
+				if s.CodeExpiryDate.Set {
+					e.FieldStart("code_expiry_date")
+					s.CodeExpiryDate.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURL.Set {
+					e.FieldStart("redirect_url")
+					s.RedirectURL.Encode(e)
+				}
+			}
+			{
+				if s.RedirectType.Set {
+					e.FieldStart("redirect_type")
+					s.RedirectType.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.OrderDescription.Set {
+					e.FieldStart("order_description")
+					s.OrderDescription.Encode(e)
+				}
+			}
+			{
+				if s.CaptureDescription.Set {
+					e.FieldStart("capture_description")
+					s.CaptureDescription.Encode(e)
+				}
+			}
+			{
+				if s.UpdateDescription.Set {
+					e.FieldStart("update_description")
+					s.UpdateDescription.Encode(e)
+				}
+			}
+			{
+				if s.CancelDescription.Set {
+					e.FieldStart("cancel_description")
+					s.CancelDescription.Encode(e)
+				}
+			}
+			{
+				if s.StoreID.Set {
+					e.FieldStart("store_id")
+					s.StoreID.Encode(e)
+				}
+			}
+			{
+				if s.CodeID.Set {
+					e.FieldStart("code_id")
+					s.CodeID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentID.Set {
+					e.FieldStart("payment_id")
+					s.PaymentID.Encode(e)
+				}
+			}
+			{
+				if s.PaypayResultCode.Set {
+					e.FieldStart("paypay_result_code")
+					s.PaypayResultCode.Encode(e)
+				}
+			}
+			{
+				if s.MerchantPaymentID.Set {
+					e.FieldStart("merchant_payment_id")
+					s.MerchantPaymentID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantCaptureID.Set {
+					e.FieldStart("merchant_capture_id")
+					s.MerchantCaptureID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantUpdateID.Set {
+					e.FieldStart("merchant_update_id")
+					s.MerchantUpdateID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRevertID.Set {
+					e.FieldStart("merchant_revert_id")
+					s.MerchantRevertID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRefundID.Set {
+					e.FieldStart("merchant_refund_id")
+					s.MerchantRefundID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentDate.Set {
+					e.FieldStart("payment_date")
+					s.PaymentDate.Encode(e)
+				}
+			}
+		}
 	}
 }
 
@@ -26555,7 +27488,7 @@ func (s *PaymentsIDGetOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode PaymentsIDGetOK to nil")
 	}
-	// Sum type fields.
+	// Sum type discriminator.
 	if typ := d.Next(); typ != jx.Object {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
@@ -26563,303 +27496,26 @@ func (s *PaymentsIDGetOK) Decode(d *jx.Decoder) error {
 	var found bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
 			switch string(key) {
-			case "item_code":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+			case "pay_type":
+				typ, err := d.Str()
+				if err != nil {
+					return err
 				}
-				found = true
-				s.Type = match
-			case "card_no":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				switch typ {
+				case "Card":
+					s.Type = PaymentCardResponsePaymentsIDGetOK
+					found = true
+				case "Paypay":
+					s.Type = PaymentPaypayResponsePaymentsIDGetOK
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
 				}
-				found = true
-				s.Type = match
-			case "card_id":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "expire":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "holder_name":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "card_no_hash":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "method":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "pay_times":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "forward":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "issuer":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "transaction_id":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "approve":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds_type":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_type":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_ret_url":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_status":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_name":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "send_url":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "brand":
-				match := PaymentCardResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_url":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_expiry_date":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_url":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_type":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "order_description":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "capture_description":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "update_description":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "cancel_description":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "store_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "paypay_result_code":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_payment_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_capture_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_update_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_revert_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_refund_id":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_date":
-				match := PaymentPaypayResponsePaymentsIDGetOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				return nil
 			}
 			return d.Skip()
 		})
@@ -26899,20 +27555,475 @@ func (s *PaymentsIDGetOK) UnmarshalJSON(data []byte) error {
 
 // Encode encodes PaymentsIDPutOK as json.
 func (s PaymentsIDPutOK) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case PaymentDoCardResponsePaymentsIDPutOK:
-		s.PaymentDoCardResponse.Encode(e)
-	case PaymentDoPaypayResponsePaymentsIDPutOK:
-		s.PaymentDoPaypayResponse.Encode(e)
-	}
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
 }
 
 func (s PaymentsIDPutOK) encodeFields(e *jx.Encoder) {
 	switch s.Type {
 	case PaymentDoCardResponsePaymentsIDPutOK:
-		s.PaymentDoCardResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Card")
+		{
+			s := s.PaymentDoCardResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.ItemCode.Set {
+					e.FieldStart("item_code")
+					s.ItemCode.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CardNo.Set {
+					e.FieldStart("card_no")
+					s.CardNo.Encode(e)
+				}
+			}
+			{
+				if s.CardID.Set {
+					e.FieldStart("card_id")
+					s.CardID.Encode(e)
+				}
+			}
+			{
+				if s.Expire.Set {
+					e.FieldStart("expire")
+					s.Expire.Encode(e)
+				}
+			}
+			{
+				if s.HolderName.Set {
+					e.FieldStart("holder_name")
+					s.HolderName.Encode(e)
+				}
+			}
+			{
+				if s.CardNoHash.Set {
+					e.FieldStart("card_no_hash")
+					s.CardNoHash.Encode(e)
+				}
+			}
+			{
+				if s.Method.Set {
+					e.FieldStart("method")
+					s.Method.Encode(e)
+				}
+			}
+			{
+				if s.PayTimes.Set {
+					e.FieldStart("pay_times")
+					s.PayTimes.Encode(e)
+				}
+			}
+			{
+				if s.Forward.Set {
+					e.FieldStart("forward")
+					s.Forward.Encode(e)
+				}
+			}
+			{
+				if s.Issuer.Set {
+					e.FieldStart("issuer")
+					s.Issuer.Encode(e)
+				}
+			}
+			{
+				if s.TransactionID.Set {
+					e.FieldStart("transaction_id")
+					s.TransactionID.Encode(e)
+				}
+			}
+			{
+				if s.Approve.Set {
+					e.FieldStart("approve")
+					s.Approve.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.TdsType.Set {
+					e.FieldStart("tds_type")
+					s.TdsType.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Type.Set {
+					e.FieldStart("tds2_type")
+					s.Tds2Type.Encode(e)
+				}
+			}
+			{
+				if s.Tds2RetURL.Set {
+					e.FieldStart("tds2_ret_url")
+					s.Tds2RetURL.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Status.Set {
+					e.FieldStart("tds2_status")
+					s.Tds2Status.Encode(e)
+				}
+			}
+			{
+				if s.MerchantName.Set {
+					e.FieldStart("merchant_name")
+					s.MerchantName.Encode(e)
+				}
+			}
+			{
+				if s.SendURL.Set {
+					e.FieldStart("send_url")
+					s.SendURL.Encode(e)
+				}
+			}
+			{
+				if s.SubscriptionID.Set {
+					e.FieldStart("subscription_id")
+					s.SubscriptionID.Encode(e)
+				}
+			}
+			{
+				if s.Brand.Set {
+					e.FieldStart("brand")
+					s.Brand.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.Acs.Set {
+					e.FieldStart("acs")
+					s.Acs.Encode(e)
+				}
+			}
+			{
+				if s.AcsURL.Set {
+					e.FieldStart("acs_url")
+					s.AcsURL.Encode(e)
+				}
+			}
+		}
 	case PaymentDoPaypayResponsePaymentsIDPutOK:
-		s.PaymentDoPaypayResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Paypay")
+		{
+			s := s.PaymentDoPaypayResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.CodeURL.Set {
+					e.FieldStart("code_url")
+					s.CodeURL.Encode(e)
+				}
+			}
+			{
+				if s.CodeExpiryDate.Set {
+					e.FieldStart("code_expiry_date")
+					s.CodeExpiryDate.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURL.Set {
+					e.FieldStart("redirect_url")
+					s.RedirectURL.Encode(e)
+				}
+			}
+			{
+				if s.RedirectType.Set {
+					e.FieldStart("redirect_type")
+					s.RedirectType.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.OrderDescription.Set {
+					e.FieldStart("order_description")
+					s.OrderDescription.Encode(e)
+				}
+			}
+			{
+				if s.CaptureDescription.Set {
+					e.FieldStart("capture_description")
+					s.CaptureDescription.Encode(e)
+				}
+			}
+			{
+				if s.UpdateDescription.Set {
+					e.FieldStart("update_description")
+					s.UpdateDescription.Encode(e)
+				}
+			}
+			{
+				if s.CancelDescription.Set {
+					e.FieldStart("cancel_description")
+					s.CancelDescription.Encode(e)
+				}
+			}
+			{
+				if s.StoreID.Set {
+					e.FieldStart("store_id")
+					s.StoreID.Encode(e)
+				}
+			}
+			{
+				if s.CodeID.Set {
+					e.FieldStart("code_id")
+					s.CodeID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentID.Set {
+					e.FieldStart("payment_id")
+					s.PaymentID.Encode(e)
+				}
+			}
+			{
+				if s.PaypayResultCode.Set {
+					e.FieldStart("paypay_result_code")
+					s.PaypayResultCode.Encode(e)
+				}
+			}
+			{
+				if s.MerchantPaymentID.Set {
+					e.FieldStart("merchant_payment_id")
+					s.MerchantPaymentID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantCaptureID.Set {
+					e.FieldStart("merchant_capture_id")
+					s.MerchantCaptureID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantUpdateID.Set {
+					e.FieldStart("merchant_update_id")
+					s.MerchantUpdateID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRefundID.Set {
+					e.FieldStart("merchant_refund_id")
+					s.MerchantRefundID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentDate.Set {
+					e.FieldStart("payment_date")
+					s.PaymentDate.Encode(e)
+				}
+			}
+		}
 	}
 }
 
@@ -26921,7 +28032,7 @@ func (s *PaymentsIDPutOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode PaymentsIDPutOK to nil")
 	}
-	// Sum type fields.
+	// Sum type discriminator.
 	if typ := d.Next(); typ != jx.Object {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
@@ -26929,319 +28040,26 @@ func (s *PaymentsIDPutOK) Decode(d *jx.Decoder) error {
 	var found bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
 			switch string(key) {
-			case "item_code":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+			case "pay_type":
+				typ, err := d.Str()
+				if err != nil {
+					return err
 				}
-				found = true
-				s.Type = match
-			case "card_no":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				switch typ {
+				case "Card":
+					s.Type = PaymentDoCardResponsePaymentsIDPutOK
+					found = true
+				case "Paypay":
+					s.Type = PaymentDoPaypayResponsePaymentsIDPutOK
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
 				}
-				found = true
-				s.Type = match
-			case "card_id":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "expire":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "holder_name":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "card_no_hash":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "method":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "pay_times":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "forward":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "issuer":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "transaction_id":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "approve":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds_type":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_type":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_ret_url":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_status":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_name":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "send_url":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "subscription_id":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "brand":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "acs":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "acs_url":
-				match := PaymentDoCardResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_url":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_expiry_date":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_url":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_type":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "order_description":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "capture_description":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "update_description":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "cancel_description":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "store_id":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_id":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_id":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "paypay_result_code":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_payment_id":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_capture_id":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_update_id":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_refund_id":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_date":
-				match := PaymentDoPaypayResponsePaymentsIDPutOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				return nil
 			}
 			return d.Skip()
 		})
@@ -27767,24 +28585,643 @@ func (s *PaymentsIDPutReq) UnmarshalJSON(data []byte) error {
 
 // Encode encodes PaymentsPostOK as json.
 func (s PaymentsPostOK) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case PaymentCardResponsePaymentsPostOK:
-		s.PaymentCardResponse.Encode(e)
-	case PaymentDirectdebitResponsePaymentsPostOK:
-		s.PaymentDirectdebitResponse.Encode(e)
-	case PaymentPaypayResponsePaymentsPostOK:
-		s.PaymentPaypayResponse.Encode(e)
-	}
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
 }
 
 func (s PaymentsPostOK) encodeFields(e *jx.Encoder) {
 	switch s.Type {
 	case PaymentCardResponsePaymentsPostOK:
-		s.PaymentCardResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Card")
+		{
+			s := s.PaymentCardResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.ItemCode.Set {
+					e.FieldStart("item_code")
+					s.ItemCode.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CardNo.Set {
+					e.FieldStart("card_no")
+					s.CardNo.Encode(e)
+				}
+			}
+			{
+				if s.CardID.Set {
+					e.FieldStart("card_id")
+					s.CardID.Encode(e)
+				}
+			}
+			{
+				if s.Expire.Set {
+					e.FieldStart("expire")
+					s.Expire.Encode(e)
+				}
+			}
+			{
+				if s.HolderName.Set {
+					e.FieldStart("holder_name")
+					s.HolderName.Encode(e)
+				}
+			}
+			{
+				if s.CardNoHash.Set {
+					e.FieldStart("card_no_hash")
+					s.CardNoHash.Encode(e)
+				}
+			}
+			{
+				if s.Method.Set {
+					e.FieldStart("method")
+					s.Method.Encode(e)
+				}
+			}
+			{
+				if s.PayTimes.Set {
+					e.FieldStart("pay_times")
+					s.PayTimes.Encode(e)
+				}
+			}
+			{
+				if s.Forward.Set {
+					e.FieldStart("forward")
+					s.Forward.Encode(e)
+				}
+			}
+			{
+				if s.Issuer.Set {
+					e.FieldStart("issuer")
+					s.Issuer.Encode(e)
+				}
+			}
+			{
+				if s.TransactionID.Set {
+					e.FieldStart("transaction_id")
+					s.TransactionID.Encode(e)
+				}
+			}
+			{
+				if s.Approve.Set {
+					e.FieldStart("approve")
+					s.Approve.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.TdsType.Set {
+					e.FieldStart("tds_type")
+					s.TdsType.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Type.Set {
+					e.FieldStart("tds2_type")
+					s.Tds2Type.Encode(e)
+				}
+			}
+			{
+				if s.Tds2RetURL.Set {
+					e.FieldStart("tds2_ret_url")
+					s.Tds2RetURL.Encode(e)
+				}
+			}
+			{
+				if s.Tds2Status.Set {
+					e.FieldStart("tds2_status")
+					s.Tds2Status.Encode(e)
+				}
+			}
+			{
+				if s.MerchantName.Set {
+					e.FieldStart("merchant_name")
+					s.MerchantName.Encode(e)
+				}
+			}
+			{
+				if s.SendURL.Set {
+					e.FieldStart("send_url")
+					s.SendURL.Encode(e)
+				}
+			}
+			{
+				if s.SubscriptionID.Set {
+					e.FieldStart("subscription_id")
+					s.SubscriptionID.Encode(e)
+				}
+			}
+			{
+				if s.Brand.Set {
+					e.FieldStart("brand")
+					s.Brand.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+		}
 	case PaymentDirectdebitResponsePaymentsPostOK:
-		s.PaymentDirectdebitResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Directdebit")
+		{
+			s := s.PaymentDirectdebitResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.TargetDate.Set {
+					e.FieldStart("target_date")
+					s.TargetDate.Encode(e)
+				}
+			}
+			{
+				if s.RequestAcceptEndDate.Set {
+					e.FieldStart("request_accept_end_date")
+					s.RequestAcceptEndDate.Encode(e)
+				}
+			}
+			{
+				if s.TransferReturnDate.Set {
+					e.FieldStart("transfer_return_date")
+					s.TransferReturnDate.Encode(e)
+				}
+			}
+			{
+				if s.PaymentMethodID.Set {
+					e.FieldStart("payment_method_id")
+					s.PaymentMethodID.Encode(e)
+				}
+			}
+			{
+				if s.BankCode.Set {
+					e.FieldStart("bank_code")
+					s.BankCode.Encode(e)
+				}
+			}
+			{
+				if s.BankName.Set {
+					e.FieldStart("bank_name")
+					s.BankName.Encode(e)
+				}
+			}
+			{
+				if s.BranchCode.Set {
+					e.FieldStart("branch_code")
+					s.BranchCode.Encode(e)
+				}
+			}
+			{
+				if s.BranchName.Set {
+					e.FieldStart("branch_name")
+					s.BranchName.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.Remarks.Set {
+					e.FieldStart("remarks")
+					s.Remarks.Encode(e)
+				}
+			}
+			{
+				if s.ResultCode.Set {
+					e.FieldStart("result_code")
+					s.ResultCode.Encode(e)
+				}
+			}
+			{
+				if s.WithdrawalDate.Set {
+					e.FieldStart("withdrawal_date")
+					s.WithdrawalDate.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.SubscriptionID.Set {
+					e.FieldStart("subscription_id")
+					s.SubscriptionID.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+		}
 	case PaymentPaypayResponsePaymentsPostOK:
-		s.PaymentPaypayResponse.encodeFields(e)
+		e.FieldStart("pay_type")
+		e.Str("Paypay")
+		{
+			s := s.PaymentPaypayResponse
+			{
+				if s.ShopID.Set {
+					e.FieldStart("shop_id")
+					s.ShopID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				if s.AccessID.Set {
+					e.FieldStart("access_id")
+					s.AccessID.Encode(e)
+				}
+			}
+			{
+				if s.Amount.Set {
+					e.FieldStart("amount")
+					s.Amount.Encode(e)
+				}
+			}
+			{
+				if s.Tax.Set {
+					e.FieldStart("tax")
+					s.Tax.Encode(e)
+				}
+			}
+			{
+				if s.TotalAmount.Set {
+					e.FieldStart("total_amount")
+					s.TotalAmount.Encode(e)
+				}
+			}
+			{
+				if s.ClientField1.Set {
+					e.FieldStart("client_field_1")
+					s.ClientField1.Encode(e)
+				}
+			}
+			{
+				if s.ClientField2.Set {
+					e.FieldStart("client_field_2")
+					s.ClientField2.Encode(e)
+				}
+			}
+			{
+				if s.ClientField3.Set {
+					e.FieldStart("client_field_3")
+					s.ClientField3.Encode(e)
+				}
+			}
+			{
+				if s.ProcessDate.Set {
+					e.FieldStart("process_date")
+					s.ProcessDate.Encode(e)
+				}
+			}
+			{
+				if s.CustomerID.Set {
+					e.FieldStart("customer_id")
+					s.CustomerID.Encode(e)
+				}
+			}
+			{
+				if s.CustomerGroupID.Set {
+					e.FieldStart("customer_group_id")
+					s.CustomerGroupID.Encode(e)
+				}
+			}
+			{
+				if s.ErrorCode.Set {
+					e.FieldStart("error_code")
+					s.ErrorCode.Encode(e)
+				}
+			}
+			{
+				if s.Created.Set {
+					e.FieldStart("created")
+					s.Created.Encode(e)
+				}
+			}
+			{
+				if s.Updated.Set {
+					e.FieldStart("updated")
+					s.Updated.Encode(e)
+				}
+			}
+			{
+				if s.JobCode.Set {
+					e.FieldStart("job_code")
+					s.JobCode.Encode(e)
+				}
+			}
+			{
+				if s.Status.Set {
+					e.FieldStart("status")
+					s.Status.Encode(e)
+				}
+			}
+			{
+				if s.CodeURL.Set {
+					e.FieldStart("code_url")
+					s.CodeURL.Encode(e)
+				}
+			}
+			{
+				if s.CodeExpiryDate.Set {
+					e.FieldStart("code_expiry_date")
+					s.CodeExpiryDate.Encode(e)
+				}
+			}
+			{
+				if s.RedirectURL.Set {
+					e.FieldStart("redirect_url")
+					s.RedirectURL.Encode(e)
+				}
+			}
+			{
+				if s.RedirectType.Set {
+					e.FieldStart("redirect_type")
+					s.RedirectType.Encode(e)
+				}
+			}
+			{
+				if s.AuthMaxDate.Set {
+					e.FieldStart("auth_max_date")
+					s.AuthMaxDate.Encode(e)
+				}
+			}
+			{
+				if s.OrderDescription.Set {
+					e.FieldStart("order_description")
+					s.OrderDescription.Encode(e)
+				}
+			}
+			{
+				if s.CaptureDescription.Set {
+					e.FieldStart("capture_description")
+					s.CaptureDescription.Encode(e)
+				}
+			}
+			{
+				if s.UpdateDescription.Set {
+					e.FieldStart("update_description")
+					s.UpdateDescription.Encode(e)
+				}
+			}
+			{
+				if s.CancelDescription.Set {
+					e.FieldStart("cancel_description")
+					s.CancelDescription.Encode(e)
+				}
+			}
+			{
+				if s.StoreID.Set {
+					e.FieldStart("store_id")
+					s.StoreID.Encode(e)
+				}
+			}
+			{
+				if s.CodeID.Set {
+					e.FieldStart("code_id")
+					s.CodeID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentID.Set {
+					e.FieldStart("payment_id")
+					s.PaymentID.Encode(e)
+				}
+			}
+			{
+				if s.PaypayResultCode.Set {
+					e.FieldStart("paypay_result_code")
+					s.PaypayResultCode.Encode(e)
+				}
+			}
+			{
+				if s.MerchantPaymentID.Set {
+					e.FieldStart("merchant_payment_id")
+					s.MerchantPaymentID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantCaptureID.Set {
+					e.FieldStart("merchant_capture_id")
+					s.MerchantCaptureID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantUpdateID.Set {
+					e.FieldStart("merchant_update_id")
+					s.MerchantUpdateID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRevertID.Set {
+					e.FieldStart("merchant_revert_id")
+					s.MerchantRevertID.Encode(e)
+				}
+			}
+			{
+				if s.MerchantRefundID.Set {
+					e.FieldStart("merchant_refund_id")
+					s.MerchantRefundID.Encode(e)
+				}
+			}
+			{
+				if s.PaymentDate.Set {
+					e.FieldStart("payment_date")
+					s.PaymentDate.Encode(e)
+				}
+			}
+		}
 	}
 }
 
@@ -27793,7 +29230,7 @@ func (s *PaymentsPostOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode PaymentsPostOK to nil")
 	}
-	// Sum type fields.
+	// Sum type discriminator.
 	if typ := d.Next(); typ != jx.Object {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
@@ -27801,391 +29238,29 @@ func (s *PaymentsPostOK) Decode(d *jx.Decoder) error {
 	var found bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
 			switch string(key) {
-			case "item_code":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+			case "pay_type":
+				typ, err := d.Str()
+				if err != nil {
+					return err
 				}
-				found = true
-				s.Type = match
-			case "card_no":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				switch typ {
+				case "Card":
+					s.Type = PaymentCardResponsePaymentsPostOK
+					found = true
+				case "Directdebit":
+					s.Type = PaymentDirectdebitResponsePaymentsPostOK
+					found = true
+				case "Paypay":
+					s.Type = PaymentPaypayResponsePaymentsPostOK
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
 				}
-				found = true
-				s.Type = match
-			case "card_id":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "expire":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "holder_name":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "card_no_hash":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "method":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "pay_times":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "forward":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "issuer":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "transaction_id":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "approve":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds_type":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_type":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_ret_url":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "tds2_status":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_name":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "send_url":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "brand":
-				match := PaymentCardResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "target_date":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "request_accept_end_date":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "transfer_return_date":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_method_id":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "bank_code":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "bank_name":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "branch_code":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "branch_name":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "remarks":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "result_code":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "withdrawal_date":
-				match := PaymentDirectdebitResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_url":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_expiry_date":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_url":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "redirect_type":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "order_description":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "capture_description":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "update_description":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "cancel_description":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "store_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "code_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "paypay_result_code":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_payment_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_capture_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_update_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_revert_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "merchant_refund_id":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "payment_date":
-				match := PaymentPaypayResponsePaymentsPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				return nil
 			}
 			return d.Skip()
 		})
