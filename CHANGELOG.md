@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.1.15](https://github.com/pepabo/fincode-go/compare/v0.1.14...v0.1.15) - 2026-12-21
+
+### Other Changes
+- 外部 Action と CI のコンテナをハッシュ値で固定する by @nacal in https://github.com/pepabo/fincode-go/pull/40
+
 ## [v0.1.14](https://github.com/pepabo/fincode-go/compare/v0.1.13...v0.1.14) - 2026-11-30
 
 ### Other Changes
