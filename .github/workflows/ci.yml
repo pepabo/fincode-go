@@ -11,7 +11,7 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/k1low/runn:latest
+      image: ghcr.io/k1low/runn:v1.11.2@sha256:e3b844007d905f66c1a95d6c2796b7519e61febedfaece25651a4393bc5317ca
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
